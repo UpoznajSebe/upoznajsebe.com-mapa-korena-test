@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mapa korena - UpoznajSebe</title>
+<meta name="description" content="Besplatna samoprocena, tri minuta. Vidi odakle kreće tvoj nemir, a rezultat dobijaš odmah na ekranu.">
+<meta property="og:title" content="Mapa korena · odakle kreće tvoj nemir">
+<meta property="og:description" content="Besplatna samoprocena, tri minuta. Rezultat odmah na ekranu.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -132,6 +136,25 @@ p{margin-bottom:1.05rem}
 .err{color:#A9663F;font-size:.85rem;margin-top:8px;display:none}
 .done{text-align:center;padding:16px 0}
 
+/* ponuda programa */
+.offer{background:#fff;border:1px solid var(--sand);border-top:3px solid var(--clay);padding:30px 24px;border-radius:3px;margin-top:2.4rem}
+.offer h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:1.7rem;line-height:1.2;margin-bottom:.6rem}
+.offer .modhit{background:var(--blush);padding:14px 16px;border-radius:3px;font-size:.98rem;margin:1rem 0 1.3rem}
+.offer .price{font-family:'Playfair Display',Georgia,serif;font-size:2.6rem;line-height:1;color:var(--clay-deep);margin-bottom:.3rem}
+.offer .price small{font-family:'Jost',sans-serif;font-size:.8rem;color:var(--soft);letter-spacing:.04em;margin-left:8px}
+.offer ul{list-style:none;margin:1rem 0 1.5rem}
+.offer li{position:relative;padding-left:1.2rem;margin-bottom:.45rem;font-size:.98rem;line-height:1.6}
+.offer li::before{content:"";position:absolute;left:0;top:.8em;width:.55rem;height:1px;background:var(--clay)}
+.offer .btn{width:100%;text-align:center;font-size:.95rem;padding:17px 30px}
+.offer .safe{font-size:.78rem;color:var(--soft);text-align:center;margin:.9rem 0 .3rem;line-height:1.6}
+.offer .more{display:block;text-align:center;font-size:.88rem;color:var(--clay-deep);text-underline-offset:4px}
+.jump{display:inline-block;margin-top:.9rem;font-size:.85rem;color:var(--clay-deep);text-underline-offset:4px}
+.share{margin-top:2rem;text-align:center}
+.share .btn-ghost{color:var(--clay-deep)}
+.disclaimer{font-size:.78rem;color:var(--soft);line-height:1.65;border-top:1px solid var(--line);padding-top:18px;margin-top:2rem}
+.capture.later{background:none;border:none;border-top:1px solid var(--line);border-radius:0;padding:26px 0 0}
+.capture.later h3{font-size:1.2rem}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -144,7 +167,7 @@ p{margin-bottom:1.05rem}
 <div class="wrap">
 
 <section class="screen on" id="s-intro">
-  <p class="lead">Anksioznost nije kvar. Ona je trag. Nešto što si nekada naučio da bi ti bilo lakše, a što je ostalo i kada više nije potrebno.</p>
+  <p class="lead">Anksioznost ne dolazi niotkuda. Ona je trag. Nešto što si nekada naučio da bi ti bilo lakše, a što je ostalo i kada više nije potrebno.</p>
   <p>Ali ne dolazi svaka anksioznost sa istog mesta. Kod nekoga je ispod nje osećaj da tlo nikada nije bilo čvrsto. Kod nekoga to što je morao da bude jak pre nego što je bio spreman. Kod nekoga strah da će biti viđen.</p>
   <p>Ovde ćeš pročitati dvadeset rečenica. Označi one u kojima se prepoznaješ. Nema tačnih odgovora i nema bodova.</p>
   <p>Na kraju dobijaš svoj koren, odmah.</p>
@@ -163,6 +186,7 @@ p{margin-bottom:1.05rem}
   <div class="result-head">
     <span class="eyebrow">Tvoj koren</span>
     <div class="rname" id="r-name"></div>
+    <a class="jump" id="jump" href="#offer">Kako se ovo menja</a>
   </div>
 
   <div class="block">
@@ -183,26 +207,50 @@ p{margin-bottom:1.05rem}
   <div class="turn" id="r-preokret"></div>
 
   <p>Ovo što si upravo pročitao je prepoznavanje. Ono je važno i nije malo, jer se mnogo toga smiri već kad dobije ime.</p>
-  <p>Ali prepoznati koren i preraditi ga nisu ista stvar. Prepoznavanje se dešava za tri minuta. Prerada se dešava u vremenu, u prostoru i uz vođenje. To je pošteno da znaš.</p>
+  <p>Ali prepoznati koren i preraditi ga nisu ista stvar. Prepoznavanje se dešava za tri minuta. Prerada traži vreme i vraćanje, korak po korak, tamo gde je koren nastao. To je pošteno da znaš.</p>
 
   <div class="second" id="r-second"></div>
 
-  <div class="capture" id="cap">
-    <h3>Ako želiš da ovo preradiš i saznaš više</h3>
-    <p>Pripremam program <strong>Koren anksioznosti</strong>, u kojem se svaki od pet korena obrađuje redom, uz vežbe, radnu svesku i vođeni rad.</p>
-    <p style="margin-bottom:1.3rem">Ostavi mejl i bićeš među prvima koji saznaju kada bude dostupan.</p>
+  <div class="offer" id="offer">
+    <span class="eyebrow">Sledeći korak</span>
+    <h3>Koren anksioznosti</h3>
+    <p>Video program za samostalan rad. Ideš redom, od prvih meseci života do odnosa koje imaš danas, i vraćaš se tamo gde je tvoj nemir nastao.</p>
+    <div class="modhit" id="r-modul"></div>
+    <div class="price">129€<small>jednokratno, trajni pristup</small></div>
+    <ul>
+      <li>Devet video modula, ukupno 3 sata i 15 minuta</li>
+      <li>Dnevnik korena, za svaki modul pitanja i zadatak</li>
+      <li>Vođena fantazija za trenutke kad telo odreaguje</li>
+      <li>Test korena koji ti pokazuje gde da zastaneš duže</li>
+      <li>Jedna stručna konsultacija mejlom</li>
+    </ul>
+    <a class="btn" href="https://payhip.com/b/zUuBh" target="_blank" rel="noopener">Kupi program</a>
+    <p class="safe">Sigurna kupovina putem Payhip platforme.<br>Pristup programu stiže na mejl odmah posle kupovine.</p>
+    <a class="more" href="https://upoznajsebe.com/#koren-anksioznosti">Pročitaj više o programu</a>
+  </div>
+
+  <div class="capture later" id="cap">
+    <h3>Nisi spreman sada?</h3>
+    <p style="margin-bottom:1.1rem">Ostavi mejl i javiću ti se sa više o programu, bez žurbe.</p>
     <input type="email" id="mail" placeholder="tvoj@mejl.com" autocomplete="email" aria-label="Tvoja mejl adresa">
-    <button class="btn" id="send" onclick="submitMail()">Prijavi me na listu</button>
+    <button class="btn" id="send" onclick="submitMail()">Javi mi se</button>
     <div class="err" id="err"></div>
     <p class="fine">Mejl koristim samo da ti se javim u vezi sa programom. Odjava je moguća u svakom trenutku.</p>
   </div>
 
   <div class="done" id="done" style="display:none">
     <p class="lead" style="margin-bottom:.3rem">Zapisano.</p>
-    <p class="fine" style="font-size:.95rem">Javiću ti se čim program bude gotov. Do tada ti ostaje ono što si danas prepoznao, a to nije malo.</p>
+    <p class="fine" style="font-size:.95rem">Javiću ti se uskoro. Do tada ti ostaje ono što si danas prepoznao, a to nije malo.</p>
+  </div>
+
+  <div class="share" id="sharebox">
+    <button class="btn-ghost" type="button" onclick="podeli()">Pošalji nekome ko bi se prepoznao</button>
+    <p class="hint" id="share-ok" style="display:none">Link je kopiran.</p>
   </div>
 
   <div class="nav"><button class="btn-ghost" onclick="restart()">Uradi ponovo</button></div>
+
+  <p class="disclaimer">Mapa korena nije dijagnoza. Pokazuje ti odakle tvoj nemir najverovatnije kreće. Koren anksioznosti je edukativni program za samostalan rad i ne zamenjuje psihoterapiju. Ako ti je sada veoma teško, potraži podršku stručnjaka uživo.</p>
 </section>
 
 </div>
@@ -214,6 +262,7 @@ var KORENI = {
     danas:"Umiruješ se tek kad si sam, jer tada niko ne može da te iznenadi. Opasnost ne moraš da vidiš da bi je osećao. Telo je stalno malo napred, u pripremi za nešto što se verovatno neće desiti.",
     odakle:"Vrlo rano si naučio da se na spoljašnji svet ne može uvek računati. Nije morala da postoji nijedna dramatična scena. Dovoljno je bilo da odgovor ponekad dođe, a ponekad ne, i da ti nikad nisi znao koje od to dvoje sledi.",
     potreba:"Da neko bude tu bez tvog traženja. Ne savršeno, nego predvidivo. Da postoji mesto na koje se možeš osloniti a da prvo ne proveriš da li se drži.",
+    modul:"Modul 02, „Pre prvih reči“",
     preokret:"Ono što u tebi stalno osmatra nije bolest. To je deo koji te je čuvao dok se niko drugi nije javljao."
   },
   korak:{
@@ -221,6 +270,7 @@ var KORENI = {
     danas:"Kad treba nešto novo da započneš, telo se ukoči pre nego što razmisliš. Radije sve sam nego da od nekoga zavisiš. A uzbuđenje ti se često, na pola puta, pretvori u nelagodu.",
     odakle:"Bio si dete koje je htelo dalje, ali iza kojeg nije uvek stajao neko ko gleda. Kretanje napred nije bilo praćeno, pa je postalo rizik. Naučio si ili da ne krećeš, ili da krećeš tako da nikome ne moraš da se vratiš.",
     potreba:"Da neko ostane na mestu dok ti istražuješ. Da se možeš udaljiti i vratiti, a da ništa ne izgubiš.",
+    modul:"Modul 03, „Prvi koraci“",
     preokret:"Tvoja samostalnost nije snaga koju si izabrao. To je rešenje koje si morao da smisliš, i zato toliko umara."
   },
   glava:{
@@ -228,6 +278,7 @@ var KORENI = {
     danas:"Isti razgovor ti se vrti danima posle nego što se završio. Praviš planove za situacije koje se neće desiti. Kad je neko ljut, prvo tražiš šta si ti uradio.",
     odakle:"Naučio si da je misliti sigurnije nego osećati. Negde u tvom detinjstvu tuđe raspoloženje je bilo nešto što se moralo predvideti unapred, pa je glava preuzela posao koji nije njen.",
     potreba:"Da smeš da se ne slažeš i da ostaneš voljen. Da tvoje „ne“ bude podneto, a ne kažnjeno ćutanjem.",
+    modul:"Modul 04, „Prvo ne“, i Modul 05, „Mašta koja plaši“",
     preokret:"Tvoja glava ne radi protiv tebe. Ona i dalje pokušava da unapred spreči nešto što je nekada zaista bilo opasno."
   },
   ja:{
@@ -235,6 +286,7 @@ var KORENI = {
     danas:"Kad te neko pohvali, brzo skreneš temu. Imaš osećaj da bi te ljudi drugačije gledali kad bi te zaista upoznali. Umeš da budeš prisutan za druge, ali retko tražiš prostor za sebe.",
     odakle:"Bio si dete koje je razumelo da je najbezbednije ne zauzimati previše mesta. Vidljivost je nosila rizik, pa si naučio da se povučeš pre nego što te neko povuče.",
     potreba:"Da neko gleda i kad se ne trudiš. Da postojiš u nečijim očima i onda kada ništa ne doprinosiš.",
+    modul:"Modul 06, „Škola i ocene“, i Modul 07, „Odrastanje“",
     preokret:"To što se smanjuješ nije skromnost. To je stara zaštita, i ona je nekada bila pametna."
   },
   pravila:{
@@ -242,6 +294,7 @@ var KORENI = {
     danas:"Greška ti danima stoji u stomaku. Odmaraš se tek kad je sve završeno, a nikad nije sve završeno. Imaš pravila za sebe koja nikome drugom ne bi postavio.",
     odakle:"Tamo gde nije bilo pouzdanog oslonca, ti si napravio sistem. Ako sve uradim kako treba, ništa loše se neće desiti. To je bio dogovor sa svetom koji niko nije potpisao, ali koji i dalje poštuješ.",
     potreba:"Da budeš u redu i kad nešto ne uspe. Da postoji nešto što te drži a što ne moraš sam da održavaš.",
+    modul:"Modul 06, „Škola i ocene“",
     preokret:"Tvoj perfekcionizam nije visok standard. To je oslonac koji si sam sebi napravio jer drugog nije bilo."
   }
 };
@@ -323,6 +376,8 @@ function izracunaj(){
     document.getElementById("r-preokret").textContent="";
     document.getElementById("r-second").textContent="";
     document.getElementById("cap").style.display="none";
+    document.getElementById("offer").style.display="none";
+    document.getElementById("jump").style.display="none";
     go("result"); return;
   }
 
@@ -333,6 +388,9 @@ function izracunaj(){
   document.getElementById("r-potreba").textContent=k.potreba;
   document.getElementById("r-preokret").textContent=k.preokret;
   document.getElementById("cap").style.display="block";
+  document.getElementById("offer").style.display="block";
+  document.getElementById("jump").style.display="inline-block";
+  document.getElementById("r-modul").innerHTML="Tvom korenu, <strong>"+k.ime.toLowerCase()+"</strong>, u programu je posvećen <strong>"+k.modul+"</strong>. Na tom delu zastaneš duže.";
 
   if(skor[drugi]>0 && skor[drugi]>=skor[prvi]-1){
     document.getElementById("r-second").textContent="U tebi se čuje i drugi koren, "+KORENI[drugi].ime.toLowerCase()+". To je često, jer se koreni retko javljaju sami.";
@@ -364,17 +422,24 @@ function submitMail(){
       koren:KORENI[red[0]].ime,
       drugi_koren:KORENI[red[1]].ime,
       skor:JSON.stringify(skor),
-      izvor:"Mapa korena"
+      izvor:"Mapa korena (nije kupio odmah)"
     })
   }).then(function(r){
     if(!r.ok) throw new Error();
     document.getElementById("cap").style.display="none";
     document.getElementById("done").style.display="block";
   }).catch(function(){
-    btn.disabled=false; btn.textContent="Prijavi me na listu";
+    btn.disabled=false; btn.textContent="Javi mi se";
     err.textContent="Slanje nije uspelo. Pokušaj još jednom za koji trenutak.";
     err.style.display="block";
   });
+}
+
+function podeli(){
+  var url="https://upoznajsebe.com/upoznajsebe.com-mapa-korena-test/";
+  var tekst="Uradi Mapu korena, tri minuta. Pokazuje odakle kreće nemir.";
+  if(navigator.share){ navigator.share({title:"Mapa korena",text:tekst,url:url}).catch(function(){}); return; }
+  if(navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){document.getElementById("share-ok").style.display="block";}); }
 }
 
 function restart(){
@@ -384,7 +449,7 @@ function restart(){
   document.getElementById("cap").style.display="block";
   document.getElementById("done").style.display="none";
   var btn=document.getElementById("send");
-  btn.disabled=false; btn.textContent="Prijavi me na listu";
+  btn.disabled=false; btn.textContent="Javi mi se";
   document.getElementById("mail").value="";
   go("q1");
 }
