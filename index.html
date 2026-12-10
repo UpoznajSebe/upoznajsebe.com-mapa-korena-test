@@ -155,6 +155,10 @@ p{margin-bottom:1.05rem}
 .capture.later{background:none;border:none;border-top:1px solid var(--line);border-radius:0;padding:26px 0 0}
 .capture.later h3{font-size:1.2rem}
 
+.capture label.ok{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--soft);line-height:1.5;margin:12px 0 16px;text-align:left;cursor:pointer}
+.capture label.ok input{width:auto;margin-top:3px;padding:0;accent-color:var(--clay)}
+.offer.light{border-top:1px solid var(--sand)}
+.offer .price small{display:block;font-family:'Jost',sans-serif;font-size:.8rem;color:var(--soft);margin-top:.4rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -186,7 +190,6 @@ p{margin-bottom:1.05rem}
   <div class="result-head">
     <span class="eyebrow">Tvoj koren</span>
     <div class="rname" id="r-name"></div>
-    <a class="jump" id="jump" href="#offer">Kako se ovo menja</a>
   </div>
 
   <div class="block">
@@ -194,53 +197,62 @@ p{margin-bottom:1.05rem}
     <div class="card" id="r-danas"></div>
   </div>
 
-  <div class="block">
-    <h3>Odakle dolazi</h3>
-    <div class="card cool" id="r-odakle"></div>
-  </div>
-
-  <div class="block">
-    <h3>Šta je tom delu tebe nedostajalo</h3>
-    <div class="card blush" id="r-potreba"></div>
-  </div>
-
   <div class="turn" id="r-preokret"></div>
-
-  <p>Ovo što si upravo pročitao je prepoznavanje. Ono je važno i nije malo, jer se mnogo toga smiri već kad dobije ime.</p>
-  <p>Ali prepoznati koren i preraditi ga nisu ista stvar. Prepoznavanje se dešava za tri minuta. Prerada traži vreme i vraćanje, korak po korak, tamo gde je koren nastao. To je pošteno da znaš.</p>
-
   <div class="second" id="r-second"></div>
 
-  <div class="offer" id="offer">
-    <span class="eyebrow">Sledeći korak</span>
-    <h3>Koren anksioznosti</h3>
-    <p>Video program za samostalan rad. Ideš redom, od prvih meseci života do odnosa koje imaš danas, i vraćaš se tamo gde je tvoj nemir nastao.</p>
-    <div class="modhit" id="r-modul"></div>
-    <div class="price">129€<small>jednokratno, trajni pristup</small></div>
-    <ul>
-      <li>Devet video modula, ukupno 3 sata i 15 minuta</li>
-      <li>Dnevnik korena, za svaki modul pitanja i zadatak</li>
-      <li>Vođena fantazija za trenutke kad telo odreaguje</li>
-      <li>Test korena koji ti pokazuje gde da zastaneš duže</li>
-      <li>Jedna stručna konsultacija mejlom</li>
-    </ul>
-    <a class="btn" href="https://payhip.com/b/zUuBh" target="_blank" rel="noopener">Kupi program</a>
-    <p class="safe">Sigurna kupovina putem Payhip platforme.<br>Pristup programu stiže na mejl odmah posle kupovine.</p>
-    <a class="more" href="https://upoznajsebe.com/#koren-anksioznosti">Pročitaj više o programu</a>
-  </div>
-
-  <div class="capture later" id="cap">
-    <h3>Nisi spreman sada?</h3>
-    <p style="margin-bottom:1.1rem">Ostavi mejl i javiću ti se sa više o programu, bez žurbe.</p>
+  <div class="capture" id="cap">
+    <h3>Ostatak tvog korena</h3>
+    <p style="margin-bottom:1.1rem">Odakle tvoj koren dolazi i šta je tom delu tebe tada nedostajalo. Poslaću ti i jednu kratku vežbu za veče.</p>
     <input type="email" id="mail" placeholder="tvoj@mejl.com" autocomplete="email" aria-label="Tvoja mejl adresa">
-    <button class="btn" id="send" onclick="submitMail()">Javi mi se</button>
+    <label class="ok"><input type="checkbox" id="saglasnost"> <span>Slažem se da mi Upoznaj Sebe šalje mejlove. Mogu da se odjavim kad god želim.</span></label>
+    <button class="btn" id="send" onclick="submitMail()">Pošalji mi</button>
     <div class="err" id="err"></div>
-    <p class="fine">Mejl koristim samo da ti se javim u vezi sa programom. Odjava je moguća u svakom trenutku.</p>
+    <a class="jump" href="https://upoznajsebe.com/upoznajsebe.com-soba/#/ponuda/koren">Radije bez mejla? Pogledaj Koren anksioznosti</a>
   </div>
 
-  <div class="done" id="done" style="display:none">
-    <p class="lead" style="margin-bottom:.3rem">Zapisano.</p>
-    <p class="fine" style="font-size:.95rem">Javiću ti se uskoro. Do tada ti ostaje ono što si danas prepoznao, a to nije malo.</p>
+  <div id="ostatak" style="display:none">
+    <div class="done" style="margin-top:2rem;border-top:1px solid var(--line);padding-top:2rem">
+      <p class="lead" style="margin-bottom:.3rem">Evo ostatka.</p>
+      <p class="fine" style="font-size:.95rem">Na mejl ti stiže i vežba. Ako ga ne vidiš za nekoliko minuta, pogledaj i Promocije.</p>
+    </div>
+
+    <div class="block">
+      <h3>Odakle dolazi</h3>
+      <div class="card cool" id="r-odakle"></div>
+    </div>
+
+    <div class="block">
+      <h3>Šta je tom delu tebe nedostajalo</h3>
+      <div class="card blush" id="r-potreba"></div>
+    </div>
+
+    <p>Ovo što si upravo pročitao je prepoznavanje. Ono je važno, jer se mnogo toga smiri već kad dobije ime.</p>
+    <p>Ali prepoznati koren i preraditi ga nisu ista stvar. Prepoznavanje se dešava za tri minuta. Prerada traži vreme i vraćanje, korak po korak, tamo gde je koren nastao.</p>
+
+    <div class="offer light">
+      <span class="eyebrow">Prvi korak</span>
+      <h3>Relaksacija za telo</h3>
+      <p>Vođena relaksacija za telo koje dežura i kad je sve u redu. Slušaš je uveče, pred san, ili kad god te nemir uhvati.</p>
+      <div class="price">19€<small>jednokratno, ostaje tvoja</small></div>
+      <a class="btn" href="https://upoznajsebe.com/upoznajsebe.com-soba/#/ponuda/relaksacija-za-rad-sa-telom">Pogledaj relaksaciju</a>
+    </div>
+
+    <div class="offer" id="offer">
+      <span class="eyebrow">Dublji rad</span>
+      <h3>Koren anksioznosti</h3>
+      <p>Devet modula prolazi kroz tvoje odrastanje, od vremena pre prvih reči do odnosa koje danas imaš. U svakom vidiš gde je nemir naučen i šta ti je tada trebalo.</p>
+      <div class="modhit" id="r-modul"></div>
+      <div class="price">229€<small>ili 4 rate po 60€</small></div>
+      <ul>
+        <li>9 video modula, svaki sa zadatkom</li>
+        <li>Dnevnik korena, radna sveska uz program</li>
+        <li>Vođena relaksacija</li>
+        <li>Mapa pojmova</li>
+        <li>6 meseci Kutka na poklon</li>
+        <li>Pristup 3 godine</li>
+      </ul>
+      <a class="btn" href="https://upoznajsebe.com/upoznajsebe.com-soba/#/ponuda/koren">Pogledaj program</a>
+    </div>
   </div>
 
   <div class="share" id="sharebox">
@@ -250,7 +262,7 @@ p{margin-bottom:1.05rem}
 
   <div class="nav"><button class="btn-ghost" onclick="restart()">Uradi ponovo</button></div>
 
-  <p class="disclaimer">Mapa korena nije dijagnoza. Pokazuje ti odakle tvoj nemir najverovatnije kreće. Koren anksioznosti je edukativni program za samostalan rad i ne zamenjuje psihoterapiju. Ako ti je sada veoma teško, potraži podršku stručnjaka uživo.</p>
+  <p class="disclaimer">Mapa korena nije dijagnoza. Pokazuje ti odakle tvoj nemir najverovatnije kreće. Programi Upoznaj Sebe su edukativni, za samostalan rad, i ne zamenjuju psihoterapiju. Ako ti je sada veoma teško, potraži podršku stručnjaka uživo.</p>
 </section>
 
 </div>
@@ -367,17 +379,14 @@ function izracunaj(){
   var skor=skorovi();
   var red=Object.keys(skor).sort(function(a,b){return skor[b]-skor[a]});
   var prvi=red[0], drugi=red[1];
+  var ids=["r-danas","r-odakle","r-potreba","r-preokret","r-second"];
 
   if(skor[prvi]===0){
+    for(var x=0;x<ids.length;x++) document.getElementById(ids[x]).textContent="";
     document.getElementById("r-name").textContent="Ništa nije označeno";
     document.getElementById("r-danas").textContent="Vrati se korak nazad i označi bar nekoliko rečenica, da bih znala odakle da krenem.";
-    document.getElementById("r-odakle").textContent="";
-    document.getElementById("r-potreba").textContent="";
-    document.getElementById("r-preokret").textContent="";
-    document.getElementById("r-second").textContent="";
     document.getElementById("cap").style.display="none";
-    document.getElementById("offer").style.display="none";
-    document.getElementById("jump").style.display="none";
+    document.getElementById("ostatak").style.display="none";
     go("result"); return;
   }
 
@@ -387,9 +396,6 @@ function izracunaj(){
   document.getElementById("r-odakle").textContent=k.odakle;
   document.getElementById("r-potreba").textContent=k.potreba;
   document.getElementById("r-preokret").textContent=k.preokret;
-  document.getElementById("cap").style.display="block";
-  document.getElementById("offer").style.display="block";
-  document.getElementById("jump").style.display="inline-block";
   document.getElementById("r-modul").innerHTML="Tvom korenu, <strong>"+k.ime.toLowerCase()+"</strong>, u programu je posvećen <strong>"+k.modul+"</strong>. Na tom delu zastaneš duže.";
 
   if(skor[drugi]>0 && skor[drugi]>=skor[prvi]-1){
@@ -397,14 +403,23 @@ function izracunaj(){
   } else {
     document.getElementById("r-second").textContent="";
   }
+  var poslato=false; try{poslato=localStorage.getItem("mk_poslato")==="1";}catch(e){}
+  document.getElementById("cap").style.display=poslato?"none":"block";
+  document.getElementById("ostatak").style.display=poslato?"block":"none";
   go("result");
 }
+
+var BREVO="https://456ada43.sibforms.com/serve/MUIFAKBEz1F8D0HFMmK47GKbf6ljxByWsPgt4ThHWVWIsBBXKGO3h41dRtouCTAsmsW06loEQBAuHq_B937K-rvs3nyyGScbtkcBEXJevAliZIyVte7o_V_i4SMSg5ZKLA2elqlcGBSK6GmTraRBzGs4nu2oymtIQ5C6n09hiYU4DHCf3-qkNqA9Bu7fah74cVae3Mb0pfZGn7xmHQ==";
 
 function submitMail(){
   var mail=document.getElementById("mail").value.trim();
   var err=document.getElementById("err");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){
-    err.textContent="Proveri mejl adresu, izgleda da nešto nedostaje.";
+    err.textContent="Adresa nije dobro upisana. Proveri je i pokušaj ponovo.";
+    err.style.display="block"; return;
+  }
+  if(!document.getElementById("saglasnost").checked){
+    err.textContent="Označi kućicu da mogu da ti pošaljem mejl.";
     err.style.display="block"; return;
   }
   err.style.display="none";
@@ -413,23 +428,19 @@ function submitMail(){
 
   var skor=skorovi();
   var red=Object.keys(skor).sort(function(a,b){return skor[b]-skor[a]});
+  var body=new URLSearchParams();
+  body.append("EMAIL",mail);
+  body.append("KOREN",red[0]);
+  body.append("email_address_check","");
+  body.append("locale","en");
 
-  fetch("https://formspree.io/f/meeybrbg",{
-    method:"POST",
-    headers:{"Accept":"application/json","Content-Type":"application/json"},
-    body:JSON.stringify({
-      email:mail,
-      koren:KORENI[red[0]].ime,
-      drugi_koren:KORENI[red[1]].ime,
-      skor:JSON.stringify(skor),
-      izvor:"Mapa korena (nije kupio odmah)"
-    })
-  }).then(function(r){
-    if(!r.ok) throw new Error();
+  fetch(BREVO,{method:"POST",mode:"no-cors",body:body}).then(function(){
+    try{localStorage.setItem("mk_poslato","1");}catch(e){}
     document.getElementById("cap").style.display="none";
-    document.getElementById("done").style.display="block";
+    document.getElementById("ostatak").style.display="block";
+    document.getElementById("ostatak").scrollIntoView({behavior:"smooth",block:"start"});
   }).catch(function(){
-    btn.disabled=false; btn.textContent="Javi mi se";
+    btn.disabled=false; btn.textContent="Pošalji mi";
     err.textContent="Slanje nije uspelo. Pokušaj još jednom za koji trenutak.";
     err.style.display="block";
   });
@@ -446,11 +457,8 @@ function restart(){
   izabrano={};
   var svi=document.querySelectorAll(".q");
   for(var i=0;i<svi.length;i++){svi[i].classList.remove("sel");svi[i].setAttribute("aria-pressed","false");}
-  document.getElementById("cap").style.display="block";
-  document.getElementById("done").style.display="none";
   var btn=document.getElementById("send");
-  btn.disabled=false; btn.textContent="Javi mi se";
-  document.getElementById("mail").value="";
+  btn.disabled=false; btn.textContent="Pošalji mi";
   go("q1");
 }
 
